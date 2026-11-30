@@ -282,8 +282,7 @@ IF(APPLE)
     MESSAGE(FATAL_ERROR "Could not find Rez to build resources from .r file.")
   ENDIF()
 
-  ADD_CUSTOM_COMMAND(TARGET ${libname}
-    PRE_BUILD
+  ADD_CUSTOM_COMMAND(OUTPUT ${libname}.rsrc
     COMMAND ${APPLE_RESOURCE}
     ${sysroot}
     -i ${XOP_SUPPORT_PATH}
