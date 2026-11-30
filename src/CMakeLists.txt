@@ -325,7 +325,9 @@ IF(APPLE)
                          # The following warning exclusion is a workaround for a warning popping up in the external fmt libary
                          -Wno-undef
                          -Wno-missing-include-dirs
-                         -Wno-covered-switch-default)
+                         -Wno-covered-switch-default
+                         -Wno-thread-safety-negative
+                       )
   TARGET_COMPILE_DEFINITIONS(${libname} PRIVATE TARGET_OS_MAC)
   TARGET_COMPILE_DEFINITIONS(${libname} PRIVATE $<$<CONFIG:DEBUG>:_DEBUG>)
 
