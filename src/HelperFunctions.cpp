@@ -590,7 +590,8 @@ std::string SerializeDataFolder(DataFolderHandle dataFolderHandle)
     return "null";
   }
 
-  return folder;
+  // don't use folder as all return paths should use RVO
+  return dataFolderPathOrName.data();
 }
 
 DataFolderHandle DeSerializeDataFolder(const std::string &path)
