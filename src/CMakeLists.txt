@@ -323,7 +323,9 @@ IF(APPLE)
                          # ignore __VA_ARGS__ problem with no elements, see https://stackoverflow.com/a/11172679
                          -Wno-gnu-zero-variadic-macro-arguments
                          # The following warning exclusion is a workaround for a warning popping up in the external fmt libary
-                         -Wno-undef)
+                         -Wno-undef
+                         -Wno-missing-include-dirs
+                         -Wno-covered-switch-default)
   TARGET_COMPILE_DEFINITIONS(${libname} PRIVATE TARGET_OS_MAC)
   TARGET_COMPILE_DEFINITIONS(${libname} PRIVATE $<$<CONFIG:DEBUG>:_DEBUG>)
 
