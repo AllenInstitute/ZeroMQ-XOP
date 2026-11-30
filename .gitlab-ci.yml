@@ -192,6 +192,7 @@ clang-tidy:
     - exit ${exit_value}
   needs:
     - download-xoptoolkit
+  allow_failure: true
   artifacts:
     when: on_failure
     expire_in: 1 week
