@@ -69,9 +69,9 @@ void ApplySocketDefaults(void *socket, SocketTypes st)
   case SocketTypes::Subscriber:
     // do nothing
     return;
+  default:
+    ASSERT(0);
   }
-
-  ASSERT(0);
 }
 
 int GetZeroMQSocketConstant(SocketTypes st)
@@ -86,9 +86,9 @@ int GetZeroMQSocketConstant(SocketTypes st)
     return ZMQ_ROUTER;
   case SocketTypes::Subscriber:
     return ZMQ_SUB;
+  default:
+    ASSERT(0);
   }
-
-  ASSERT(0);
 }
 } // anonymous namespace
 
@@ -238,6 +238,8 @@ void GlobalData::CloseConnections()
           rc = zmq_disconnect(socket, conn.c_str());
           DEBUG_OUTPUT("zmq_unbind({}) returned={}", conn, rc);
           break;
+        default:
+          ASSERT(false);
         }
         // ignore errors
       }
@@ -476,9 +478,9 @@ FairMutex &GlobalData::GetMutex(SocketTypes st)
     return m_server.m_mutex;
   case SocketTypes::Subscriber:
     return m_sub.m_mutex;
+  default:
+    ASSERT(0);
   }
-
-  ASSERT(0);
 }
 
 GlobalData::SocketTypeData &GlobalData::GetSocketTypeData(SocketTypes st)
@@ -493,7 +495,7 @@ GlobalData::SocketTypeData &GlobalData::GetSocketTypeData(SocketTypes st)
     return m_server;
   case SocketTypes::Subscriber:
     return m_sub;
+  default:
+    ASSERT(0);
   }
-
-  ASSERT(0);
 }

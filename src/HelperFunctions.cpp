@@ -24,9 +24,9 @@ ExperimentModification MapOutputModeToExperimentModification(OutputMode mode)
   case OutputMode::Emergency:
   case OutputMode::Normal:
     return ExperimentModification::Normal;
+  default:
+    ASSERT(0);
   }
-
-  ASSERT(0);
 }
 
 } // anonymous namespace
@@ -752,6 +752,8 @@ struct fmt::formatter<OutputMode> : fmt::formatter<std::string>
     case OutputMode::Normal:
       name = "Normal";
       break;
+    default:
+      ASSERT(false);
     }
 
     return formatter<std::string>::format(name, ctx);
@@ -770,9 +772,9 @@ std::string GetHeader(OutputMode mode, const char *func, int line)
     return fmt::format(FMT_STRING("{} {}:L{}: "), mode, func, line);
   case OutputMode::Normal:
     return {};
+  default:
+    ASSERT(0);
   }
-
-  ASSERT(0);
 }
 
 } // anonymous namespace
@@ -893,6 +895,8 @@ void DoBindOrConnect(Handle &handle, SocketTypes st)
   case SocketTypes::Publisher:
     rc = zmq_bind(socket.get(), point.c_str());
     break;
+  default:
+    ASSERT(false);
   }
 
   ZEROMQ_ASSERT_ENDPOINT(rc == 0, point);
