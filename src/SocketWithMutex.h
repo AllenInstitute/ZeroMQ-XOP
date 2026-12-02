@@ -3,7 +3,7 @@
 // This file is part of the `ZeroMQ-XOP` project and licensed under
 // BSD-3-Clause.
 
-#define GET_SOCKET(A, ST) SocketWithMutex A(ST);
+#define GET_SOCKET(A, ST) SocketWithMutex A(ST)
 
 /// @brief Holds the socket and its locked mutex
 class SocketWithMutex

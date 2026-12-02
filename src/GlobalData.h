@@ -154,6 +154,8 @@ struct fmt::formatter<SocketTypes> : fmt::formatter<std::string>
     case SocketTypes::Subscriber:
       name = "Subscriber";
       break;
+    default:
+      ASSERT(false);
     }
 
     return formatter<std::string>::format(name, ctx);

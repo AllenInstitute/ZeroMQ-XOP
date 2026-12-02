@@ -1,2 +1,6 @@
 unsigned-integer-overflow:format-inl.h
 unsigned-integer-overflow:format.h
+# ignore known issues in nlohmann::json
+unsigned-integer-overflow:string_scan.hpp
+unsigned-integer-overflow:zmij.hpp
+unsigned-integer-overflow:number_parse.hpp

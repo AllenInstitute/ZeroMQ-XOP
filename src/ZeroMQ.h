@@ -54,6 +54,7 @@
 #pragma clang diagnostic ignored "-Wcovered-switch-default"
 #endif
 
+#define JSON_BRACE_INIT_COPY_SEMANTICS 1
 #include <nlohmann/json.hpp>
 using json = nlohmann::json;
 
