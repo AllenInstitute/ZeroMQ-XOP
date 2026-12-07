@@ -98,6 +98,8 @@ struct fmt::formatter<MessageDirection> : fmt::formatter<std::string>
     case MessageDirection::Incoming:
       name = "Incoming";
       break;
+    default:
+      ASSERT(false);
     }
 
     return formatter<std::string>::format(name, ctx);

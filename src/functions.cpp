@@ -118,6 +118,8 @@ XOPIORecResult RegisterFunction()
     returnValue =
         reinterpret_cast<XOPIORecResult>(zeromq_test_socketclose_race);
     break;
+  default:
+    return NIL;
   }
   return returnValue;
 }

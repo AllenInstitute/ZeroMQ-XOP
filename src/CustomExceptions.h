@@ -8,13 +8,17 @@
 // BSD-3-Clause.
 
 #define ASSERT(A)                                                              \
-  if(!(A))                                                                     \
+  do                                                                           \
   {                                                                            \
-    throw IgorException(                                                       \
-        INTERNAL_ERROR,                                                        \
-        fmt::format(FMT_STRING("The assertion in {} line {} file {} failed"),  \
-                    __func__, __LINE__, __FILE__));                            \
-  }
+    if(!(A))                                                                   \
+    {                                                                          \
+      throw IgorException(                                                     \
+          INTERNAL_ERROR,                                                      \
+          fmt::format(                                                         \
+              FMT_STRING("The assertion in {} line {} file {} failed"),        \
+              __func__, __LINE__, __FILE__));                                  \
+    }                                                                          \
+  } while(false)
 
 #define ZEROMQ_ASSERT_DETAILS(err)                                             \
   fmt::format(                                                                 \
@@ -23,24 +27,30 @@
       __func__, __LINE__, __FILE__, err)
 
 #define ZEROMQ_ASSERT(A)                                                       \
-  if(!(A))                                                                     \
+  do                                                                           \
   {                                                                            \
-    auto err = zmq_errno();                                                    \
-    throw IgorException(                                                       \
-        INVALID_ARG,                                                           \
-        fmt::format(FMT_STRING("ZeroMQ error: {}"), zmq_strerror(err)),        \
-        ZEROMQ_ASSERT_DETAILS(err));                                           \
-  }
+    if(!(A))                                                                   \
+    {                                                                          \
+      auto err = zmq_errno();                                                  \
+      throw IgorException(                                                     \
+          INVALID_ARG,                                                         \
+          fmt::format(FMT_STRING("ZeroMQ error: {}"), zmq_strerror(err)),      \
+          ZEROMQ_ASSERT_DETAILS(err));                                         \
+    }                                                                          \
+  } while(false)
 
 #define ZEROMQ_ASSERT_ENDPOINT(A, endpoint)                                    \
-  if(!(A))                                                                     \
+  do                                                                           \
   {                                                                            \
-    auto err = zmq_errno();                                                    \
-    throw IgorException(INVALID_ARG,                                           \
-                        fmt::format(FMT_STRING("ZeroMQ error for {}: {}"),     \
-                                    endpoint, zmq_strerror(err)),              \
-                        ZEROMQ_ASSERT_DETAILS(err));                           \
-  }
+    if(!(A))                                                                   \
+    {                                                                          \
+      auto err = zmq_errno();                                                  \
+      throw IgorException(INVALID_ARG,                                         \
+                          fmt::format(FMT_STRING("ZeroMQ error for {}: {}"),   \
+                                      endpoint, zmq_strerror(err)),            \
+                          ZEROMQ_ASSERT_DETAILS(err));                         \
+    }                                                                          \
+  } while(false)
 
 class IgorException : public std::exception
 {

@@ -104,7 +104,8 @@ XOPIORecResult RegisterFunction()
 
   switch (funcIndex)
   {
-%%caseLine%%
+%%caseLine%%default:
+  return NIL;
   }
   return returnValue;
 }

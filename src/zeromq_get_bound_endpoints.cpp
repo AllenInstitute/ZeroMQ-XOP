@@ -20,10 +20,10 @@ SocketTypes ConvertSocketType(double socketType)
   case SocketTypes::Publisher:
   case SocketTypes::Subscriber:
     return value;
+  default:
+    throw IgorException(INVALID_ARG,
+                        fmt::format("Unknown socket type {}.", number));
   }
-
-  throw IgorException(INVALID_ARG,
-                      fmt::format("Unknown socket type {}.", number));
 }
 
 } // anonymous namespace
